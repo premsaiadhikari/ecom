@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid meet" aria-label="Motorbike logo">
+  <defs>
+    <linearGradient id="mbg" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="40%" stop-color="#ffd93d"/>
+      <stop offset="100%" stop-color="#4ecdc4"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0%" stop-color="#dfe9f3"/>
+      <stop offset="50%" stop-color="#9fb6c8"/>
+      <stop offset="100%" stop-color="#a3d9d2"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.95)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="innerShadow">
+      <feOffset dx="0" dy="1"/>
+      <feGaussianBlur stdDeviation="1" result="offset-blur"/>
+      <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+      <feFlood flood-color="rgba(0,0,0,0.08)" result="color"/>
+      <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+      <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <!-- refined motorbike silhouette with explicit motorcycle cues: visible fork, swingarm, chainring, exhaust, tank and headlight -->
+  <g transform="translate(10,8) scale(0.95)" filter="url(#softGlow)">
+    <!-- rear wheel (with tire rim) -->
+    <circle cx="62" cy="72" r="20" fill="none" stroke="url(#metal)" stroke-width="4"/>
+    <circle cx="62" cy="72" r="8" fill="rgba(0,0,0,0.06)"/>
+
+    <!-- front wheel -->
+    <circle cx="206" cy="72" r="20" fill="none" stroke="url(#metal)" stroke-width="4"/>
+    <circle cx="206" cy="72" r="8" fill="rgba(0,0,0,0.06)"/>
+
+    <!-- swingarm / chain & sprocket -->
+    <path d="M78 74 L112 72" stroke="rgba(0,0,0,0.12)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="82" cy="72" r="6" fill="rgba(0,0,0,0.08)" stroke="rgba(0,0,0,0.12)"/>
+    <g transform="translate(76,68)" fill="rgba(0,0,0,0.06)">
+      <circle cx="6" cy="4" r="1.6" />
+      <circle cx="6" cy="4" r="3.2" stroke="rgba(0,0,0,0.12)" stroke-width="0.6" fill="none" />
+    </g>
+
+    <!-- fuel tank (distinct motorcycle shape) -->
+    <path d="M108 48 C132 28, 170 30, 194 50 L186 60 C164 44, 126 44, 110 58 Z" fill="url(#mbg)" stroke="rgba(0,0,0,0.06)" stroke-width="0.8"/>
+    <path d="M128 44 C150 34, 164 36, 180 46" fill="url(#shine)" opacity="0.9"/>
+
+    <!-- seat and tail -->
+    <path d="M156 54 L170 48 L188 54" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- engine and frame detail -->
+    <rect x="118" y="64" width="34" height="16" rx="3" fill="url(#metal)" stroke="rgba(0,0,0,0.08)"/>
+    <path d="M96 68 L116 70" stroke="rgba(0,0,0,0.12)" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- headlight & fork -->
+    <circle cx="206" cy="48" r="8" fill="#fff" opacity="0.9" stroke="rgba(0,0,0,0.08)"/>
+    <path d="M200 56 L186 68" stroke="rgba(0,0,0,0.08)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M198 52 L176 38" stroke="url(#metal)" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- handlebars -->
+    <path d="M188 36 L206 28" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- exhaust pipe (clearly motorcycle) -->
+    <path d="M90 64 C80 60, 64 58, 54 56" stroke="rgba(0,0,0,0.12)" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- subtle motion accents -->
+    <g stroke="url(#mbg)" stroke-width="2" stroke-linecap="round" opacity="0.9">
+      <path d="M28 68 L14 70"/>
+      <path d="M246 56 L262 50"/>
+    </g>
+
+    <!-- hub color accents -->
+    <circle cx="62" cy="72" r="3.2" fill="#ff6b6b"/>
+    <circle cx="206" cy="72" r="3.2" fill="#4ecdc4"/>
+  </g>
+
+</svg>
